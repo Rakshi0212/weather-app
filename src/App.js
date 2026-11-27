@@ -7,7 +7,7 @@ function App(){
   const API_KEY = "271a0ffeea3fdceb93b2a31413a1a3a2";
 
   //react states
-  const [city, setCity]= useState("karkala");
+  
   const [search, setSearch] = useState("");
   const [weather, setWeather] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -27,7 +27,7 @@ function App(){
       }
 
       setWeather(data);
-      setCity(data.name);
+  
     }catch(err){
       setError("City not found!");
       setWeather(null);
@@ -40,7 +40,7 @@ function App(){
   }, [])
 
   const handleSearch = () => {
-    if(search.trim() != ""){
+    if(search.trim() !== ""){
       getweather(search.trim());
       setSearch("");
     }
